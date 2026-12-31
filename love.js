@@ -35,8 +35,8 @@ const reasons = [
 ]
 const secrets = [
   'One forehead kiss, redeemable right now. ♡',
-  'Aaj chai main banaunga, meri Begum.',
-  'My favourite place in the world is next to you.',
+  'Tumhari woh ek nazar… aur main phir se tumhara.',
+  'Meri favourite jagah? Tumhari baahon mein.',
   'Agli date meri taraf se. Tum bas mera haath thaam lena.'
 ]
 function choice(group, title, action){
@@ -71,6 +71,8 @@ function show(index){
   pages[current].hidden = true
   current = index % pages.length
   if(!current){
+    kissIndex = 0
+    promise.innerHTML = originalPromise
     candles.forEach(c => c.disabled=false)
     $('#wish').textContent = 'Meri har dua mein tum ho. ❤️'
     document.querySelectorAll('[aria-pressed=true]').forEach(b => b.click())
@@ -91,8 +93,8 @@ document.querySelectorAll('.next,.gift').forEach(b => b.onclick = () => show(cur
 $('#back').onclick = () => show(current-1)
 
 const random = Math.random
-for(let i=0;i<145;i++){
-  const petal = i<21
+for(let i=0;i<105;i++){
+  const petal = i<15
   const el = document.createElement(petal?'i':'b')
   const size = petal ? 10+random()*25 : i%9 ? 3+random()*7 : 14+random()*9
   const x = petal ? random()*29+(i%2?67:0) : random()*100
@@ -160,4 +162,18 @@ function celebrate(){
     if(elapsed<6) frame=requestAnimationFrame(draw)
   }
   frame=requestAnimationFrame(draw)
+}
+
+
+const promise = $('#promise')
+const originalPromise = promise.innerHTML
+const kisses = [
+  'Zara paas aao, Begum… ek kiss toh banti hai. 💋',
+  'Aur paas. Itni door se kaise doon? ❤️',
+  'Ab phone side pe rakho. Baaki kisses mere paas hain. 💋'
+]
+let kissIndex = 0
+$('#kiss').onclick = () => {
+  promise.textContent = kisses[kissIndex++ % kisses.length]
+  celebrate()
 }
